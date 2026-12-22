@@ -1,0 +1,140 @@
+# CreamCurrency Configuration
+
+# The ID of the primary currency that hooks into Vault.
+# This must match a filename in the currencies folder (e.g. 'money' for money.yml)
+primary-currency: money
+
+database:
+  # Type can be SQLITE or MYSQL
+  type: SQLITE
+  
+  mysql:
+    host: localhost
+    port: 3306
+    database: creamcurrency
+    username: root
+    password: password
+    ssl: false
+    pool-size: 10
+
+# Performance settings
+cache:
+  # Whether to use in-memory caching (recommended)
+  enabled: true
+
+# Top leaderboard settings
+top:
+  limit: 10
+
+# Auto Backup Settings
+backup:
+  # Enable/disable automatic backups
+  enabled: true
+  # Backup interval in minutes
+  interval-minutes: 30
+  # Maximum number of backups to keep (oldest will be deleted)
+  max-backups: 48
+  # Backups are stored in plugins/CreamCurrency/backups/
+
+# Transaction logging
+logging:
+  # Enable/disable transaction logging
+  enabled: true
+  # Log files are stored in plugins/CreamCurrency/logs/
+  # Format: transactions-YYYY-MM-DD.log
+
+messages:
+  prefix: "&eCreamCurrency &8» &7"
+  reload: "&aYapılandırma ve para birimleri yenilendi."
+  no-permission: "&cBunu yapmak için yetkiniz yok."
+  insufficient-funds: "&cYetersiz bakiye."
+  player-not-found: "&cOyuncu bulunamadı."
+  currency-not-found: "&cPara birimi bulunamadı."
+  pay-disabled: "&cBu para birimi için ödemeler devre dışı bırakıldı."
+  balance: "&7Bakiye: &f%balance%"
+  pay-locked: "&cBu oyuncu ödemeleri kapattı."
+  pay-toggle-on: "&aÖdemeler başarıyla açıldı."
+  pay-toggle-off: "&cÖdemeler başarıyla kapatıldı."
+  
+  # Pay messages - supports chat and actionbar
+  pay:
+    # Message sent to the sender (chat)
+    sent-chat: "&a%player% kişisine %amount% gönderildi."
+    # Actionbar message for sender (leave empty to disable)
+    sent-actionbar: "&a-&f%amount% &7→ &e%player%"
+    # Message sent to the receiver (chat)
+    received-chat: "&a%player% kişisinden %amount% aldınız."
+    # Actionbar message for receiver (leave empty to disable)
+    received-actionbar: "&a+&f%amount% &7← &e%player%"
+
+    # Sound settings
+    sounds:
+      # Format: "SOUND_NAME, volume, pitch"
+      # Set to "" to disable
+      sent: "ENTITY_EXPERIENCE_ORB_PICKUP, 1.0, 1.0"
+      received: "ENTITY_EXPERIENCE_ORB_PICKUP, 1.0, 1.2"
+
+  # Command errors
+  currency-not-found-cmd: "&cKomut için para birimi bulunamadı: /%label%"
+  console-not-allowed: "&cKonsol bir oyuncu belirtmelidir."
+  only-players: "&cSadece oyuncular ödeme yapabilir."
+  only-players-toggle: "&cSadece oyuncular ödeme ayarlarını değiştirebilir."
+  cannot-pay-self: "&cKendine ödeme yapamazsın."
+  invalid-amount: "&cGeçersiz miktar."
+  amount-positive: "&cMiktar pozitif olmalıdır."
+  primary-currency-not-found: "&cBirincil para birimi yapılandırılmamış."
+  money-usage: "&cKullanım: /money veya /money pay <oyuncu> <miktar>"
+  money-usage-full: "&cKullanım: /money balance veya /money pay <oyuncu> <miktar>"
+
+  # Usage messages
+  pay-usage-direct: "&cKullanım: /pay <oyuncu> <miktar>"
+  pay-usage: "&cKullanım: /%currency% pay <oyuncu> <miktar>"
+  give-usage: "&cKullanım: /%currency% give <oyuncu> <miktar>"
+  set-usage: "&cKullanım: /%currency% set <oyuncu> <miktar>"
+  remove-usage: "&cKullanım: /%currency% remove <oyuncu> <miktar>"
+  
+  # Currency command usage messages
+  currency-balance-usage: "&cKullanım: /currency balance <para_birimi> [oyuncu]"
+  currency-pay-usage: "&cKullanım: /currency pay <para_birimi> <oyuncu> <miktar>"
+  currency-give-usage: "&cKullanım: /currency give <para_birimi> <oyuncu> <miktar>"
+  currency-set-usage: "&cKullanım: /currency set <para_birimi> <oyuncu> <miktar>"
+  currency-remove-usage: "&cKullanım: /currency remove <para_birimi> <oyuncu> <miktar>"
+  
+  # Cache messages
+  cache-cleared: "&aBakiye önbelleği temizlendi."
+  cache-usage: "&eKullanım: /creamcurrency cache clear"
+  
+  # Headers
+  loaded-currencies-header: "&e&lYüklü Para Birimleri:"
+  creamcurrency-header: "&e&l----- CreamCurrency -----"
+  creamcurrency-admin-header: "&e&lCreamCurrency &8- &7Admin Komutları"
+  creamcurrency-reload-help: "&6/creamcurrency reload &8- &7Yapılandırmayı yenile"
+  creamcurrency-cache-help: "&6/creamcurrency cache clear &8- &7Bakiye önbelleğini temizle"
+  creamcurrency-backup-help: "&6/creamcurrency backup &8- &7Manuel yedekleme al"
+  
+  # Backup messages
+  backup-started: "&eVeritabanı yedekleme başlatıldı..."
+  backup-success: "&aVeritabanı başarıyla yedeklendi! &7(%file%)"
+  backup-failed: "&cVeritabanı yedeklemesi başarısız oldu!"
+  
+  # Admin success messages
+  admin-give-success: "&a%player% kişisine %amount% verildi. &7(Yeni: %new_balance%)"
+  admin-set-success: "&a%player% kişisinin bakiyesi %amount% yapıldı."
+  admin-remove-success: "&a%player% kişisinden %amount% silindi. &7(Yeni: %new_balance%)"
+  
+  # Help messages
+  help:
+    header: "&e&l----- /%label% -----"
+    balance: "&6/%label% &8- &7Bakiyeni gör"
+    pay: "&6/%label% pay <oyuncu> <miktar> &8- &7Para gönder"
+    top: "&6/%label% top &8- &7Sıralamayı gör"
+    admin-give: "&6/%label% give <oyuncu> <miktar>"
+    admin-set: "&6/%label% set <oyuncu> <miktar>"
+    admin-remove: "&6/%label% remove <oyuncu> <miktar>"
+    currency-balance: "&6/currency balance <para_birimi> [oyuncu]"
+    currency-pay: "&6/currency pay <para_birimi> <oyuncu> <miktar>"
+    currency-top: "&6/currency top <para_birimi>"
+    currency-give: "&6/currency give <para_birimi> <oyuncu> <miktar>"
+    currency-set: "&6/currency set <para_birimi> <oyuncu> <miktar>"
+    currency-remove: "&6/currency remove <para_birimi> <oyuncu> <miktar>"
+    currency-list: "&6/currency list"
